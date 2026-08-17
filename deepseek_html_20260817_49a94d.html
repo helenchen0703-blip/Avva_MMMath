@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Math Space Camp · Ava's 4th Grade</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0b1f33 0%, #1b3550 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .game-container {
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(6px);
+            border-radius: 70px;
+            padding: 22px;
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .game-card {
+            background: #f2f8ff;
+            border-radius: 50px;
+            padding: 32px 28px 28px;
+            box-shadow: inset 0 -6px 0 #bccfe0, 0 10px 28px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+
+        /* header */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .student-badge {
+            background: #1d3d62;
+            color: white;
+            padding: 8px 24px 8px 20px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: inset 0 -4px 0 #0b2338;
+        }
+
+        .student-badge span { font-size: 1.8rem; }
+
+        .level-chip {
+            background: #f9b84a;
+            color: #1e2f40;
+            font-weight: 700;
+            font-size: 1.2rem;
+            padding: 6px 22px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: inset 0 -3px 0 #c2812a;
+        }
+
+        .stars-chip {
+            background: #1f3145;
+            padding: 6px 18px 6px 14px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #f7d44a;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: inset 0 -3px 0 #0a1625;
+        }
+
+        .stars-chip span { color: #ede6d0; margin-left: 4px; font-size: 1.1rem; }
+
+        /* progress */
+        .progress-track {
+            background: #d3dfee;
+            border-radius: 100px;
+            height: 18px;
+            margin-bottom: 26px;
+            box-shadow: inset 0 3px 8px rgba(0,0,0,0.15);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #5fcb7a, #2f9e55);
+            border-radius: 100px;
+            transition: width 0.4s ease;
+        }
+
+        /* question block */
+        .question-block {
+            background: white;
+            border-radius: 42px;
+            padding: 30px 18px 20px;
+            margin-bottom: 26px;
+            box-shadow: 0 8px 0 #b1c8de;
+        }
+
+        .question-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0a2035;
+            text-align: center;
+            line-height: 1.4;
+            padding: 0 4px;
+            word-break: break-word;
+        }
+
+        .question-text .hl {
+            background: #fde7a0;
+            padding: 0 14px;
+            border-radius: 40px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 28px 0 14px;
+        }
+
+        .opt-btn {
+            background: #ecf3fc;
+            border: none;
+            padding: 18px 6px;
+            border-radius: 60px;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0f2b41;
+            box-shadow: 0 6px 0 #b2c6dc, 0 4px 10px rgba(0,0,0,0.08);
+            transition: all 0.06s linear;
+            cursor: pointer;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .opt-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #9fb4cc; }
+
+        .opt-btn.correct-highlight {
+            background: #91d8a5;
+            box-shadow: 0 0 0 3px #1f7040, 0 6px 0 #1a5a34;
+            transform: scale(0.97);
+        }
+
+        .opt-btn.wrong-highlight {
+            background: #f7b2b2;
+            box-shadow: 0 0 0 3px #b34242, 0 6px 0 #7f2e2e;
+            transform: scale(0.97);
+        }
+
+        .opt-btn:disabled {
+            opacity: 0.65;
+            filter: grayscale(0.2);
+            pointer-events: none;
+        }
+
+        .feedback-area {
+            min-height: 44px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-align: center;
+            padding: 6px 4px;
+            color: #1c3e5a;
+        }
+
+        .feedback-area .fb-correct { color: #1a7a3e; }
+        .feedback-area .fb-wrong { color: #b13a3a; }
+
+        /* actions */
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 8px;
+        }
+
+        .btn-primary, .btn-secondary {
+            background: #f2f8ff;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: inherit;
+            box-shadow: 0 6px 0 #b2c6dc;
+            transition: all 0.06s linear;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            color: #1a344b;
+            flex: 1 1 auto;
+            justify-content: center;
+        }
+
+        .btn-primary:active, .btn-secondary:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #9fb4cc;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.45;
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #b2c6dc;
+            pointer-events: none;
+        }
+
+        .btn-secondary {
+            background: #dee9f5;
+            box-shadow: 0 6px 0 #adc0d4;
+            flex: 0.7;
+        }
+
+        /* win overlay */
+        .win-overlay {
+            display: none;
+            text-align: center;
+            background: #d6e7f7;
+            border-radius: 48px;
+            padding: 32px 16px 28px;
+            margin-top: 20px;
+            box-shadow: inset 0 -6px 0 #9db6ce;
+        }
+
+        .win-overlay.show { display: block; }
+
+        .win-title {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #153453;
+        }
+
+        .win-stars {
+            font-size: 3.6rem;
+            letter-spacing: 10px;
+            margin: 8px 0;
+        }
+
+        .win-msg {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0c2a44;
+            margin: 12px 0 18px;
+        }
+
+        .win-btn {
+            background: #f5c542;
+            border: none;
+            padding: 14px 44px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.3rem;
+            box-shadow: 0 6px 0 #b58a2a;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.06s linear;
+            color: #1d2f42;
+        }
+
+        .win-btn:active {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #b58a2a;
+        }
+
+        @media (max-width: 520px) {
+            .game-card { padding: 20px 14px; }
+            .question-text { font-size: 1.6rem; }
+            .opt-btn { font-size: 1.4rem; padding: 14px 4px; }
+            .header { flex-direction: column; align-items: stretch; }
+            .student-badge, .level-chip, .stars-chip { justify-content: center; }
+            .actions { flex-direction: column; }
+            .btn-primary, .btn-secondary { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<div class="game-container">
+    <div class="game-card">
+        <!-- Header -->
+        <div class="header">
+            <div class="student-badge"><span>🚀</span> Ava</div>
+            <div class="level-chip">🌟 Level <span id="levelNum">1</span>/3</div>
+            <div class="stars-chip">⭐ <span id="starCount">0</span> <span>★</span></div>
+        </div>
+
+        <!-- Progress -->
+        <div class="progress-track">
+            <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+        </div>
+
+        <!-- Question panel -->
+        <div class="question-block" id="questionBlock">
+            <div class="question-text" id="questionText">
+                <span class="hl">45 + 28</span> = ?
+            </div>
+            <div class="options-grid" id="optionsContainer">
+                <button class="opt-btn" data-index="0">73</button>
+                <button class="opt-btn" data-index="1">63</button>
+                <button class="opt-btn" data-index="2">83</button>
+                <button class="opt-btn" data-index="3">71</button>
+            </div>
+            <div class="feedback-area" id="feedbackArea">
+                <span id="feedbackMsg">✨ Choose an answer!</span>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="actions">
+            <button class="btn-primary" id="nextBtn">▶ Next</button>
+            <button class="btn-secondary" id="resetBtn">⟳ Restart</button>
+        </div>
+
+        <!-- Win overlay -->
+        <div class="win-overlay" id="winOverlay">
+            <div class="win-title">🏆 Mission Complete!</div>
+            <div class="win-stars" id="winStars">⭐⭐⭐</div>
+            <div class="win-msg" id="winMsg">You're a math star, Ava!</div>
+            <button class="win-btn" id="playAgainBtn">🚀 Play Again</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ----------  MATH QUESTIONS (Grade 4) ----------
+        const LEVELS = [
+            { // Level 1 – addition & subtraction up to 100
+                questions: [
+                    { q: "45 + 28", a: 73, opts: [73, 63, 83, 71] },
+                    { q: "92 − 47", a: 45, opts: [45, 55, 35, 47] },
+                    { q: "56 + 37", a: 93, opts: [93, 83, 97, 91] },
+                    { q: "84 − 29", a: 55, opts: [55, 65, 45, 59] },
+                    { q: "63 + 19", a: 82, opts: [82, 72, 92, 78] }
+                ]
+            },
+            { // Level 2 – multiplication & division (1-12)
+                questions: [
+                    { q: "7 × 8", a: 56, opts: [56, 48, 64, 54] },
+                    { q: "81 ÷ 9", a: 9, opts: [9, 8, 7, 11] },
+                    { q: "6 × 7", a: 42, opts: [42, 36, 48, 52] },
+                    { q: "72 ÷ 8", a: 9, opts: [9, 8, 10, 7] },
+                    { q: "9 × 6", a: 54, opts: [54, 48, 56, 63] }
+                ]
+            },
+            { // Level 3 – mixed two-step
+                questions: [
+                    { q: "3 × 4 + 7", a: 19, opts: [19, 15, 23, 21] },
+                    { q: "48 ÷ 6 − 2", a: 6, opts: [6, 8, 4, 10] },
+                    { q: "5 × 5 − 8", a: 17, opts: [17, 15, 25, 20] },
+                    { q: "36 ÷ 4 + 5", a: 14, opts: [14, 11, 9, 16] },
+                    { q: "7 × 6 − 9", a: 33, opts: [33, 39, 27, 42] }
+                ]
+            }
+        ];
+
+        // ----------  STATE  ----------
+        let currentLevel = 0;           // 0,1,2
+        let currentQIndex = 0;
+        let totalStars = 0;
+        let levelStars = 0;            // stars in current level (for progress)
+        let answered = false;
+        let gameFinished = false;
+
+        // DOM refs
+        const questionText = document.getElementById('questionText');
+        const optionsContainer = document.getElementById('optionsContainer');
+        const feedbackMsg = document.getElementById('feedbackMsg');
+        const nextBtn = document.getElementById('nextBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const levelNum = document.getElementById('levelNum');
+        const starCount = document.getElementById('starCount');
+        const progressFill = document.getElementById('progressFill');
+        const winOverlay = document.getElementById('winOverlay');
+        const winStars = document.getElementById('winStars');
+        const winMsg = document.getElementById('winMsg');
+        const playAgainBtn = document.getElementById('playAgainBtn');
+
+        // Helper: shuffle array (Fisher–Yates)
+        function shuffle(arr) {
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Load current question
+        function loadQuestion() {
+            const levelData = LEVELS[currentLevel];
+            const qData = levelData.questions[currentQIndex];
+
+            // display question with highlight
+            questionText.innerHTML = `<span class="hl">${qData.q}</span> = ?`;
+
+            // prepare options (shuffled)
+            let opts = [...qData.opts];
+            if (!opts.includes(qData.a)) opts[0] = qData.a;
+            opts = shuffle(opts);
+
+            const btns = optionsContainer.querySelectorAll('.opt-btn');
+            btns.forEach((btn, idx) => {
+                btn.textContent = opts[idx] ?? '?';
+                btn.dataset.correct = (opts[idx] === qData.a) ? 'true' : 'false';
+                btn.className = 'opt-btn';
+                btn.disabled = false;
+            });
+
+            // reset feedback
+            feedbackMsg.innerHTML = '✨ Choose an answer!';
+            feedbackMsg.className = '';
+            answered = false;
+            nextBtn.disabled = true;
+
+            // hide win overlay
+            winOverlay.classList.remove('show');
+            gameFinished = false;
+
+            updateUI();
+        }
+
+        // Update stars, level, progress
+        function updateUI() {
+            starCount.textContent = totalStars;
+            levelNum.textContent = currentLevel + 1;
+
+            const levelQ = LEVELS[currentLevel].questions.length;
+            const progress = (currentQIndex / levelQ) * 100;
+            progressFill.style.width = Math.min(progress, 100) + '%';
+        }
+
+        // Handle answer click
+        function handleAnswer(btn, isCorrect) {
+            if (answered) return;
+            answered = true;
+
+            // disable all options
+            document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+
+            // highlight correct / wrong
+            const allBtns = document.querySelectorAll('.opt-btn');
+            allBtns.forEach(b => {
+                if (b.dataset.correct === 'true') {
+                    b.classList.add('correct-highlight');
+                } else if (b === btn && !isCorrect) {
+                    b.classList.add('wrong-highlight');
+                }
+            });
+
+            // feedback
+            if (isCorrect) {
+                totalStars++;
+                feedbackMsg.innerHTML = '✅ Perfect! +1 star ⭐';
+                feedbackMsg.className = 'fb-correct';
+            } else {
+                feedbackMsg.innerHTML = '❌ Oops! The correct answer is highlighted.';
+                feedbackMsg.className = 'fb-wrong';
+            }
+
+            starCount.textContent = totalStars;
+            nextBtn.disabled = false;
+        }
+
+        // Go to next question or level
+        function goToNext() {
+            if (nextBtn.disabled) return;
+
+            const levelData = LEVELS[currentLevel];
+            const isLast = (currentQIndex === levelData.questions.length - 1);
+
+            if (isLast) {
+                // level complete
+                if (currentLevel === LEVELS.length - 1) {
+                    // ALL DONE
+                    gameFinished = true;
+                    showWinScreen();
+                    return;
+                } else {
+                    // move to next level
+                    currentLevel++;
+                    currentQIndex = 0;
+                    loadQuestion();
+                    feedbackMsg.innerHTML = `🎉 Level ${currentLevel+1} started! Go!`;
+                    feedbackMsg.className = '';
+                    nextBtn.disabled = true;
+                    updateUI();
+                }
+            } else {
+                currentQIndex++;
+                loadQuestion();
+                updateUI();
+            }
+        }
+
+        // WIN overlay
+        function showWinScreen() {
+            const maxStars = LEVELS.reduce((acc, lv) => acc + lv.questions.length, 0);
+            const ratio = totalStars / maxStars;
+            let stars = '⭐';
+            if (ratio >= 0.85) stars = '⭐⭐⭐';
+            else if (ratio >= 0.55) stars = '⭐⭐';
+
+            winStars.textContent = stars;
+            let msg = 'You’re a math star, Ava! 🌟';
+            if (ratio >= 0.9) msg = '🌟 Outstanding! You aced it!';
+            else if (ratio >= 0.7) msg = '✨ Great job, Ava! Keep shining!';
+            else msg = '💪 Good effort! Practice makes perfect!';
+            winMsg.textContent = msg;
+            winOverlay.classList.add('show');
+
+            nextBtn.disabled = true;
+            document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        }
+
+        // Reset everything
+        function resetGame() {
+            currentLevel = 0;
+            currentQIndex = 0;
+            totalStars = 0;
+            answered = false;
+            gameFinished = false;
+            winOverlay.classList.remove('show');
+            loadQuestion();
+            updateUI();
+            nextBtn.disabled = true;
+            feedbackMsg.innerHTML = '🚀 New game! Let\'s go!';
+            feedbackMsg.className = '';
+            document.querySelectorAll('.opt-btn').forEach(b => {
+                b.classList.remove('correct-highlight', 'wrong-highlight');
+                b.disabled = false;
+            });
+            progressFill.style.width = '0%';
+            starCount.textContent = '0';
+            levelNum.textContent = '1';
+        }
+
+        // ----------  EVENT LISTENERS  ----------
+        optionsContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.opt-btn');
+            if (!btn) return;
+            if (btn.disabled || answered) return;
+            const isCorrect = btn.dataset.correct === 'true';
+            handleAnswer(btn, isCorrect);
+        });
+
+        nextBtn.addEventListener('click', goToNext);
+        resetBtn.addEventListener('click', resetGame);
+        playAgainBtn.addEventListener('click', resetGame);
+
+        // Start!
+        resetGame();
+    })();
+</script>
+</body>
+</html>
