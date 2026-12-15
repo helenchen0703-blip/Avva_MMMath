@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🚀 Math Space Camp · Ava's 4th Grade</title>
+    <title>🚀 Math Space Camp · 4th Grade</title>
     <style>
         * {
             box-sizing: border-box;
@@ -305,7 +305,7 @@
     <div class="game-card">
         <!-- Header -->
         <div class="header">
-            <div class="student-badge"><span>🚀</span> Ava</div>
+            <div class="student-badge"><span>🚀</span> Space Camper</div>
             <div class="level-chip">🌟 Level <span id="levelNum">1</span>/3</div>
             <div class="stars-chip">⭐ <span id="starCount">0</span> <span>★</span></div>
         </div>
@@ -341,7 +341,7 @@
         <div class="win-overlay" id="winOverlay">
             <div class="win-title">🏆 Mission Complete!</div>
             <div class="win-stars" id="winStars">⭐⭐⭐</div>
-            <div class="win-msg" id="winMsg">You're a math star, Ava!</div>
+            <div class="win-msg" id="winMsg">You're a math star!</div>
             <button class="win-btn" id="playAgainBtn">🚀 Play Again</button>
         </div>
     </div>
@@ -527,9 +527,9 @@
             else if (ratio >= 0.55) stars = '⭐⭐';
 
             winStars.textContent = stars;
-            let msg = 'You’re a math star, Ava! 🌟';
+            let msg = 'You’re a math star! 🌟';
             if (ratio >= 0.9) msg = '🌟 Outstanding! You aced it!';
-            else if (ratio >= 0.7) msg = '✨ Great job, Ava! Keep shining!';
+            else if (ratio >= 0.7) msg = '✨ Great job! Keep shining!';
             else msg = '💪 Good effort! Practice makes perfect!';
             winMsg.textContent = msg;
             winOverlay.classList.add('show');
